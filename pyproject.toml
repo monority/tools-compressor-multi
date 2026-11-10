@@ -6,7 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "compressor-multi"
 version = "0.1.0"
 description = "Multi-format file compressor with dynamic quality presets"
-requires-python = ">=3.10"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
 dependencies = [
     "typer>=0.9.0",
     "shellingham>=1.3.0",
@@ -35,6 +36,9 @@ compress = "compressor.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+compressor = ["config.default.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

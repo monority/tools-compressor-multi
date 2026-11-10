@@ -1,12 +1,13 @@
 import pytest
 from pathlib import Path
 from compressor.core import detect_format, file_hash, compress_file, resolve_output_path
-from compressor.config import load_config
+from compressor.config import DEFAULT_CONFIG, load_config
 from compressor.report import export_json
 import json
 import compressor.core as core
 
 def test_load_config():
+    assert DEFAULT_CONFIG.is_file()
     cfg = load_config()
     assert "presets" in cfg
     assert "pdf" in cfg["presets"]

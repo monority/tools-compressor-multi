@@ -2,7 +2,7 @@ import yaml
 from pathlib import Path
 from typing import Any
 
-DEFAULT_CONFIG = Path(__file__).parent.parent.parent / "config.default.yaml"
+DEFAULT_CONFIG = Path(__file__).with_name("config.default.yaml")
 
 def load_config(config_path: Path | None = None) -> dict[str, Any]:
     """Load YAML config with defaults."""
