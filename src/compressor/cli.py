@@ -32,7 +32,7 @@ def get_input_dir() -> Path:
 
 def get_files_sorted(path: Path, recursive: bool = False) -> list[Path]:
     files = list(path.rglob("*")) if recursive else list(path.glob("*"))
-    return [f for f in files if f.is_file()]
+    return [f for f in files if f.is_file() and f.name != ".gitkeep"]
 
 
 def print_supported_formats() -> None:

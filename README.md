@@ -18,33 +18,48 @@ Multi-format file compressor with dynamic quality presets. Pure Python, zero ext
 - **Batch Processing**: Concurrent workers, recursive directory scan
 - **Reports**: Compression ratios, time, optional JSON export
 
-## Interactive Menu
+## Installation
 
-After installing the application and activating its virtual environment, run:
+The recommended installation uses [uv](https://docs.astral.sh/uv/getting-started/installation/). It creates an isolated environment, installs the dependencies, and exposes the `compress` command without requiring manual virtual-environment activation. The project requires Python 3.10-3.12; uv can provide Python 3.12 if needed.
+
+Install uv once if it is not already available:
+
+```powershell
+# Windows with WinGet
+winget install --id astral-sh.uv --exact
+```
+
+For macOS and Linux, follow the [official uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
+Install the latest version directly from GitHub:
+
+```bash
+uv tool install --python 3.12 "git+https://github.com/monority/tools-compressor-multi.git"
+```
+
+Or, from a local clone, run this from the repository root:
+
+```bash
+git clone https://github.com/monority/tools-compressor-multi.git
+cd tools-compressor-multi
+uv tool install --python 3.12 .
+```
+
+If the command is not found after installation, add uv's executable directory to `PATH` and reopen the terminal:
+
+```bash
+uv tool update-shell
+```
+
+After installation, launch the menu:
 
 ```bash
 compress menu
 ```
 
-In Windows PowerShell, if you prefer not to activate the environment, run this from the repository directory:
+### Development Install
 
-```powershell
-.\compress.cmd menu
-```
-Options:
-1. Select and compress a single file
-2. Compress all files in input directory
-3. Compress files in a specific directory
-4. Show supported formats
-5. Exit
-
-## Installation
-
-Requirements: Python 3.10, 3.11, or 3.12 and Git. Other Python versions are not currently supported. Run these commands in a terminal:
-
-Check `python --version` first. If it is not Python 3.10, 3.11, or 3.12, select a supported interpreter explicitly (for example, `py -3.12 -m venv .venv` on Windows).
-
-Clone the repository and create a virtual environment:
+For contributors, clone the repository, create and activate a Python 3.10-3.12 virtual environment, then install the project with its test dependencies:
 
 ```bash
 git clone https://github.com/monority/tools-compressor-multi.git
@@ -52,42 +67,28 @@ cd tools-compressor-multi
 python -m venv .venv
 ```
 
-Activate it using the command for your shell:
+Activate the environment for your shell:
 
 ```powershell
-# Windows PowerShell
 .\.venv\Scripts\Activate.ps1
 ```
 
 ```bat
-:: Windows Command Prompt
 .venv\Scripts\activate.bat
 ```
 
 ```bash
-# macOS / Linux
 source .venv/bin/activate
 ```
 
-Install the application and its dependencies from the repository root:
-
 ```bash
-python -m pip install --upgrade pip
-python -m pip install .
-```
-
-To install directly from Git without cloning first, create and activate a virtual environment as shown above (skip the clone and `cd` commands), then run:
-
-```bash
-python -m pip install "git+https://github.com/monority/tools-compressor-multi.git"
-```
-
-For development, install the test dependencies and run the test suite:
-
-```bash
-python -m pip install ".[dev]"
+python -m pip install -e ".[dev]"
 python -m pytest
 ```
+
+## Interactive Menu
+
+After installation, run `compress menu`. The menu lets you compress a single file, process an input directory, select another directory, or view supported formats.
 
 ## Usage
 ```bash
@@ -110,7 +111,7 @@ compress ./documents -b -q balanced -w 4
 compress --interactive
 ```
 
-When no output path is supplied, results are written to an `output` directory in the current working directory. The menu uses an `input` directory there when it exists; otherwise, it uses the current directory.
+The repository includes an `input/` directory; put files to compress there and the interactive menu uses it by default. The application creates `output/` automatically when launched and writes results there unless an output path is specified. Files in both directories are ignored by Git.
 
 ## Quality Levels
 - `fast`: Quick compression, larger files

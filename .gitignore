@@ -34,11 +34,12 @@ examples/test_samples/out*
 examples/test_samples/demo*
 
 # Output directory (generated compressed files)
-output/
+/output/
 
 # Compressed files (except logo)
 *.gz
 *.7z
 *.pdf.bak
 !logo-compressor.webp
-input/
+/input/*
+!/input/.gitkeep

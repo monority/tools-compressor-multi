@@ -8,14 +8,14 @@ logger = logging.getLogger(__name__)
 def compress_pdf(src: Path, dst: Path, opts: dict[str, Any]) -> Path:
     """Compress PDF using PyMuPDF with image optimization."""
     try:
-        import fitz  # PyMuPDF
+        import pymupdf
     except ImportError:
         raise RuntimeError("PyMuPDF not installed. Run: pip install pymupdf")
     dst.parent.mkdir(parents=True, exist_ok=True)
     dpi = opts.get("dpi", 150)
     compress_fonts = opts.get("compress_fonts", True)
     linearize = opts.get("linearize", False)
-    doc = fitz.open(str(src))
+    doc = pymupdf.open(str(src))
     try:
         for page in doc:
             for img in page.get_images(full=True):

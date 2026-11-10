@@ -4,11 +4,11 @@ import tarfile
 
 def test_pdf_compress(tmp_path):
     try:
-        import fitz
+        import pymupdf
     except ImportError:
         pytest.skip("PyMuPDF not installed")
     src = tmp_path / "test.pdf"
-    doc = fitz.open()
+    doc = pymupdf.open()
     page = doc.new_page()
     page.insert_text((50, 50), "Hello World")
     doc.save(str(src))
@@ -22,11 +22,11 @@ def test_pdf_compress(tmp_path):
 
 def test_pdf_compress_ignores_unsupported_linearization(tmp_path):
     try:
-        import fitz
+        import pymupdf
     except ImportError:
         pytest.skip("PyMuPDF not installed")
     src = tmp_path / "test.pdf"
-    doc = fitz.open()
+    doc = pymupdf.open()
     page = doc.new_page()
     page.insert_text((50, 50), "Hello World")
     doc.save(str(src))

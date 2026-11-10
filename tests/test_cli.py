@@ -3,6 +3,14 @@ from pathlib import Path
 import compressor.cli as cli
 
 
+def test_get_files_sorted_skips_gitkeep(tmp_path):
+    (tmp_path / ".gitkeep").touch()
+    source = tmp_path / "file.txt"
+    source.touch()
+
+    assert cli.get_files_sorted(tmp_path) == [source]
+
+
 def test_compress_file_uses_output_path(tmp_path, monkeypatch):
     src = tmp_path / "file.txt"
     src.write_text("hello")
