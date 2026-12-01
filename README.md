@@ -78,4 +78,4 @@ Run `python -m pytest` from the repository root. CI tests Python 3.10 to 3.12 an
 
 ## License
 
-No license file is included in this repository.
+MIT. See LICENSE.
